@@ -9,8 +9,7 @@ export default function Header() {
           <span className="brand-caption">TAROT JOURNAL</span>
         </Link>
         <nav aria-label="主要導覽">
-          <Link href="/#approach">關於日記</Link>
-          <Link href="/#journal">書寫練習</Link>
+          <Link href="/#approach">關於 Iris Space</Link>
           <Link href="/blog">塔羅文章</Link>
           <Link href="/daily-card">每日一卡</Link>
           <Link className="nav-cta" href="/#notes">

@@ -159,3 +159,29 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 /* Leave space below footer links for the floating lottery button. */
 .site-footer { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+
+/* Article management */
+.admin-main { width: min(860px, calc(100% - 40px)); margin-inline: auto; padding-block: 40px 80px; }
+.admin-layout h1 { font-size: 32px; }.admin-form h2 { font-size: 24px; margin-top: 16px; }
+.admin-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 30px; }
+.admin-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border: 1px solid #b99164; border-radius: 8px; background: transparent; color: var(--foreground); font: inherit; font-size: 14px; cursor: pointer; }
+.admin-button:hover { background: #eae0d5; }.admin-button:disabled { opacity: .45; cursor: default; }
+.admin-button-primary { background: #e4c19a; }.admin-button-primary:hover { background: #f1d5b3; }
+.admin-list { list-style: none; margin: 0; padding: 0; }
+.admin-list li { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-block: 22px; border-top: 1px solid var(--line); }
+.admin-list li > div:first-child { flex: 1 1 320px; }.admin-list h2 { font-size: 20px; margin: 10px 0 6px; }.admin-list p { margin: 0; font-size: 13px; color: var(--muted); }
+.admin-status { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; background: #e3d8d0; color: #5d4a4e; }.admin-status-published { background: #dbe5d2; color: #37502c; }
+.admin-form, .admin-form fieldset { display: grid; gap: 22px; }.admin-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; justify-items: start; }.admin-form fieldset > * { width: 100%; }.admin-form fieldset > .admin-button { width: auto; }
+.admin-form label { display: grid; gap: 8px; font-size: 14px; }
+.admin-form input, .admin-form textarea, .admin-form select { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid #b7a196; border-radius: 8px; background: #fffaf3; color: var(--foreground); font: inherit; font-size: 16px; line-height: 1.8; }
+.admin-form textarea { resize: vertical; }.admin-form input[type="file"] { cursor: pointer; }.admin-form :is(input, textarea, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.admin-form small { color: var(--muted); font-size: 12px; }
+.admin-cover { display: grid; grid-template-columns: 240px 1fr; gap: 22px; align-items: center; }.admin-cover img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; }.admin-cover > div { display: grid; gap: 16px; }
+.admin-section { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--line); border-radius: 10px; }.admin-section-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.admin-save { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-block: 16px; background: var(--background); border-top: 1px solid var(--line); }.admin-save p { margin: 0; font-size: 14px; }
+.admin-error { color: #a12d22; margin: 0; font-size: 14px; }.admin-login { max-width: 380px; margin: 30px auto; }
+.article-edit { margin-left: 20px; }
+/* 抽獎按鈕會蓋住儲存列，管理頁面不顯示 */
+body:has(.admin-layout) .lottery-trigger { display: none; }
+@media (max-width: 600px) { .admin-cover { grid-template-columns: 1fr; } }

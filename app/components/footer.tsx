@@ -1,3 +1,4 @@
+import Link from "next/link";
 import NewsletterSignup from "./newsletter-signup";
 
 export default function Footer() {
@@ -23,6 +24,7 @@ export default function Footer() {
           <a href="/images/sources.json" target="_blank" rel="noopener noreferrer">
             PHOTOGRAPHY / UNSPLASH ↗
           </a>
+          <Link href="/admin">文章管理</Link>
         </div>
       </div>
     </footer>

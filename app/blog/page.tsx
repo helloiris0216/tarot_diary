@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import BlogCard from "../components/blog-card";
-import { blogPosts } from "../data/blog-posts";
+import { getPublishedPosts } from "@/lib/posts";
+
+// 每次請求都讀取資料庫，文章更新後立即生效
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "塔羅文章｜Iris Space",
-  description: "三篇關於每日一牌、溫柔提問與三張牌書寫練習的文章，陪你把塔羅帶進日常。",
+  description: "關於每日一牌、溫柔提問與三張牌書寫練習的文章，陪你把塔羅帶進日常。",
 };
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const posts = await getPublishedPosts();
   return (
     <>
       <section className="blog-intro">
@@ -18,8 +22,8 @@ export default function BlogPage() {
         </div>
       </section>
       <section className="shell blog-collection" aria-labelledby="articles-title">
-        <div className="section-heading"><h2 id="articles-title">塔羅日記・文章集</h2><p>03 STORIES / 慢慢閱讀</p></div>
-        <div className="blog-grid">{blogPosts.map((post, index) => <BlogCard key={post.slug} post={post} index={index} />)}</div>
+        <div className="section-heading"><h2 id="articles-title">塔羅文章</h2><p>{String(posts.length).padStart(2, "0")} STORIES / 慢慢閱讀</p></div>
+        <div className="blog-grid">{posts.map((post, index) => <BlogCard key={post.slug} post={post} index={index} />)}</div>
       </section>
     </>
   );
