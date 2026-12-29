@@ -26,13 +26,13 @@ export default function Home() {
           <div className="hero-copy"><p className="eyebrow"><span className="status-dot" /> A QUIET MOMENT, JUST FOR YOU.</p>
             <h1 id="hero-title">翻開一張牌，<br />也翻開<span className="serif-emphasis">今天的自己。</span></h1>
             <DailyCardCta />
-            <p className="hero-description">一本關於塔羅、直覺與生活的日記。<br />把匆忙放在一旁，留一點時間，聽聽心裡的聲音。</p>
+            <p className="hero-description">一個分享塔羅、直覺與生活的書寫空間。<br />把匆忙放在一旁，留一點時間，聽聽心裡的聲音。</p>
             <div className="hero-footnote"><span>THE ART OF LOOKING INWARD</span><span>塔羅・書寫・日常</span></div>
           </div>
           <figure className="tarot-hero-photo"><div className="hero-image-frame" data-parallax><Image src="/images/tarot-02.jpg" alt={imageDescriptions[2]} fill priority sizes="(max-width: 700px) 90vw, 45vw" /></div><figcaption><span>THE TAROT JOURNAL</span><span>A little closer to yourself.</span></figcaption></figure>
         </section>
         </div>
-        <section id="approach" className="approach shell"><p className="eyebrow">01 / A SPACE TO REFLECT</p><div><h2>有些答案，從好好聽自己開始。</h2><p>這裡是 Iris 的塔羅牌日記。藉由牌卡的圖像，整理那些還說不清楚的感受；用文字留住細小的發現。每次翻牌，都可以是一個認識自己的起點。</p></div><span className="signature">Iris</span></section>
+        <section id="approach" className="approach shell"><p className="eyebrow">01 / A SPACE TO REFLECT</p><div><h2>有些答案，從好好聽自己開始。</h2><p>Tarot Space 是一個屬於大家的塔羅書寫空間。藉由牌卡的圖像，整理那些還說不清楚的感受；你可以寫下自己的文章，也能在別人的故事裡找到共鳴。</p></div></section>
         <section id="journal" className="learning shell"><div className="section-heading"><div><p className="eyebrow">02 / LITTLE EVERYDAY RITUALS</p><h2>把日常，寫成自己的故事。</h2></div><p>從一張牌、一個問題、一行文字開始。</p></div>
           <div className="topic-grid">{entries.map((entry) => <article className="topic" key={entry.number}><div className="entry-photo" data-parallax><Image src={`/images/tarot-${String(entry.photo).padStart(2, "0")}.jpg`} alt={imageDescriptions[entry.photo]} fill sizes="(max-width: 700px) 90vw, 30vw" /></div><div className="topic-meta"><span>{entry.number}</span><span>{entry.label}</span></div><h3>{entry.title}</h3><p>{entry.text}</p><div className="topic-tags">{entry.tags}</div></article>)}</div>
         </section>

@@ -56,10 +56,10 @@ export default function LotteryModal() {
 
   async function copyCoupon() {
     try {
-      await navigator.clipboard.writeText("IRIS90");
+      await navigator.clipboard.writeText("TAROT90");
       setCopyMessage("已複製優惠碼");
     } catch {
-      setCopyMessage("無法自動複製，請手動選取 IRIS90。");
+      setCopyMessage("無法自動複製，請手動選取 TAROT90。");
     }
   }
 
@@ -77,14 +77,14 @@ export default function LotteryModal() {
           }
         }}>
         <button className="lottery-close" type="button" aria-label="關閉抽獎視窗" onClick={() => dialogRef.current?.close()}>×</button>
-        <p className="eyebrow">A LITTLE GIFT FROM IRIS</p>
+        <p className="eyebrow">A LITTLE GIFT FROM TAROT SPACE</p>
         <h2 id="lottery-title">給今天的你，一點小幸運。</h2>
         <p id="lottery-description" className="lottery-description">每次抽獎，都有 <strong>10%</strong> 機會獲得九折優惠券。<br />這一次，讓直覺帶你打開驚喜。</p>
         <div className={`lottery-result lottery-result--${state}`} role="status" aria-live="polite" aria-atomic="true">
           <span className="lottery-symbol" aria-hidden="true">✧</span>
           {state === "ready" && <><h3>留一份期待，給自己。</h3><p>準備好了，就揭曉今天的幸運。</p></>}
           {state === "drawing" && <><h3>正在揭曉你的小幸運…</h3><p>讓期待停留片刻。</p></>}
-          {state === "won" && <><h3>恭喜你，抽中九折優惠券！</h3><p className="lottery-discount">10% OFF</p><p>優惠碼：<code>IRIS90</code></p><p className="lottery-demo">體驗優惠券，尚未開放實際兌換。</p></>}
+          {state === "won" && <><h3>恭喜你，抽中九折優惠券！</h3><p className="lottery-discount">10% OFF</p><p>優惠碼：<code>TAROT90</code></p><p className="lottery-demo">體驗優惠券，尚未開放實際兌換。</p></>}
           {state === "missed" && <><h3>這次與優惠券擦身而過。</h3><p>謝謝你的參與。再試一次，或帶著好心情繼續閱讀。</p></>}
         </div>
         {state === "won" && <><button type="button" className="lottery-copy" onClick={copyCoupon}>複製優惠碼</button><p className="lottery-copy-status" role="status">{copyMessage}</p></>}

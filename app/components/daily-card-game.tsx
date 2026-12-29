@@ -2,14 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { readMigratedItem } from "@/lib/migrate-storage";
 import { tarotCards } from "../data/tarot-cards";
 
-const STORAGE_KEY = "iris-daily-card-v1";
+const STORAGE_KEY = "tarot-space-daily-card-v1";
+const OLD_STORAGE_KEY = "iris-daily-card-v1";
 type DailyDraw = { date: string; index: number };
 const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
 function readSaved(date: string): DailyDraw | null {
-  const raw = localStorage.getItem(STORAGE_KEY);
+  const raw = readMigratedItem(STORAGE_KEY, OLD_STORAGE_KEY);
   if (!raw) return null;
   try {
     const value = JSON.parse(raw);
@@ -77,7 +79,7 @@ export default function DailyCardGame() {
       <div className="daily-card-stage">
         <div className={`daily-card ${card ? "is-revealed" : ""} ${animate ? "with-flip" : ""}`}>
           <div className="daily-card-face daily-card-back" aria-hidden={Boolean(card)}>
-            <p className="eyebrow">IRIS SPACE</p><span className="daily-card-mark" aria-hidden="true">✧</span><p className="daily-card-back-title">今日的你，<br />值得被好好聆聽。</p><span className="daily-card-caption">ONE CARD · ONE QUIET MOMENT</span>
+            <p className="eyebrow">TAROT SPACE</p><span className="daily-card-mark" aria-hidden="true">✧</span><p className="daily-card-back-title">今日的你，<br />值得被好好聆聽。</p><span className="daily-card-caption">ONE CARD · ONE QUIET MOMENT</span>
           </div>
           <div className="daily-card-face daily-card-front" aria-hidden={!card}>
             {card && <><span className="daily-card-number">{String(draw!.index).padStart(2, "0")}</span><span className="daily-card-mark" aria-hidden="true">✧</span><h2>{card.name}</h2><p className="daily-card-english">{card.english}</p><span className="daily-card-keyword">{card.keyword}</span></>}
