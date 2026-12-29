@@ -134,7 +134,7 @@ export default function VisitorWelcome() {
         <p id="visitor-description">一個名字，或你喜歡的暱稱。<br />讓這裡成為專屬於你的小小角落。</p>
         <form onSubmit={submitName}>
           <label htmlFor="visitor-name">你的稱呼（可不填）</label>
-          <input ref={inputRef} id="visitor-name" name="nickname" type="text" autoComplete="nickname" maxLength={MAX_NAME_LENGTH} placeholder="例如：Iris、小月亮" aria-invalid={Boolean(error)} aria-describedby={error ? "visitor-error visitor-privacy" : "visitor-privacy"} onInput={() => setError("")} />
+          <input ref={inputRef} id="visitor-name" name="nickname" type="text" autoComplete="nickname" maxLength={MAX_NAME_LENGTH} placeholder="例如：小月亮、星星" aria-invalid={Boolean(error)} aria-describedby={error ? "visitor-error visitor-privacy" : "visitor-privacy"} onInput={() => setError("")} />
           <p id="visitor-error" className="visitor-error" role="alert">{error}</p>
           <button className="button visitor-submit" type="submit" disabled={saving}>{saving ? "儲存中…" : "開始我的塔羅日記"} <span aria-hidden="true">↗</span></button>
         </form>
