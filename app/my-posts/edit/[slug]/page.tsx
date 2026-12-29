@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
-import { getPostForEdit } from "@/lib/admin-posts";
+import { getMyPost } from "@/lib/managed-posts";
 import PostEditor from "../../post-editor";
 
-export default async function EditPostPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function EditMyPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = await getPostForEdit(slug);
+  const post = await getMyPost(slug);
   if (!post) notFound();
   // 只傳純資料給 Client Component，不含 _id 與日期物件。
   return (

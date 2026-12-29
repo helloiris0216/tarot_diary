@@ -26,7 +26,8 @@ export default function UserMenu() {
   if (user === null) return <Link className="user-menu" href="/login">登入</Link>;
   return (
     <span className="user-menu">
-      <span className="user-email" title={user.email}>{user.displayName || user.email}</span>
+      <Link href="/my-posts">我的文章</Link>
+      {user.role === "admin" && <Link href="/admin">後台</Link>}
       <button type="button" onClick={logout}>{error ? "登出失敗，再試一次" : "登出"}</button>
     </span>
   );

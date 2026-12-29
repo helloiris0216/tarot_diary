@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Header from "../components/header";
 
 export const metadata: Metadata = {
-  title: "文章管理｜Tarot Space",
+  title: "後台｜Tarot Space",
   robots: { index: false, follow: false },
 };
 

@@ -1,7 +1,7 @@
-import { requireAdmin } from "@/lib/auth";
+import { requireViewer } from "@/lib/auth";
 import PostEditor from "../post-editor";
 
 export default async function NewPostPage() {
-  await requireAdmin();
+  await requireViewer();
   return <PostEditor originalSlug={null} />;
 }

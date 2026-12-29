@@ -22,7 +22,7 @@ export async function POST(request: Request) {
     await UserModel.init();
     const user = await UserModel.create({ email, displayName, passwordHash: await hash(password, 12) });
     await createUserSession({ id: user.id, email, displayName });
-    return Response.json({ user: { email, displayName } }, { status: 201 });
+    return Response.json({ user: { email, displayName, role: user.role } }, { status: 201 });
   } catch (error) {
     if ((error as { code?: number }).code === 11000) return fail("這個信箱已經註冊過，請直接登入。", 409);
     console.error("註冊失敗", error);

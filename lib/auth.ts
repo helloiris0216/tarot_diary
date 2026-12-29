@@ -1,56 +1,36 @@
-import { createHash, createHmac, timingSafeEqual } from "node:crypto";
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { cache } from "react";
+import { notFound, redirect } from "next/navigation";
+import { connectDB } from "./mongodb";
+import { getCurrentUser } from "./user-session";
+import UserModel, { type UserRole } from "@/models/User";
 
-const COOKIE_NAME = "tarot_space_admin";
-const SESSION_SECONDS = 60 * 60 * 24 * 7;
+export type Viewer = { id: string; role: UserRole };
 
-function requireEnv(name: string): string {
-  const value = process.env[name];
-  if (!value) throw new Error(`缺少環境變數 ${name}，請在 .env.local 中設定`);
-  return value;
+// 目前登入的會員與身份。身份每次都從資料庫讀取，不放進 JWT，
+// 這樣調整身份或刪除帳號後會立即生效。
+export const getViewer = cache(async (): Promise<Viewer | null> => {
+  const session = await getCurrentUser();
+  if (!session) return null;
+  await connectDB();
+  const user = await UserModel.findById(session.id).select("role").lean<{ role?: UserRole }>();
+  if (!user) return null;
+  // 加入身份之前註冊的帳號沒有 role，視為一般會員
+  return { id: session.id, role: user.role ?? "user" };
+});
+
+// 需要登入的頁面使用：未登入時導向登入頁。
+export async function requireViewer(): Promise<Viewer> {
+  return (await getViewer()) ?? redirect("/login");
 }
 
-// 先雜湊成固定長度再比較，避免從回應時間推測內容。
-function safeEqual(a: string, b: string): boolean {
-  const hash = (value: string) => createHash("sha256").update(value).digest();
-  return timingSafeEqual(hash(a), hash(b));
+// 後台使用：未登入時導向登入頁，不是管理者則顯示找不到頁面。
+export async function requireAdmin(): Promise<Viewer> {
+  const viewer = await requireViewer();
+  if (viewer.role !== "admin") notFound();
+  return viewer;
 }
 
-// 簽章包含密碼，更換 ADMIN_PASSWORD 後舊的登入會自動失效。
-function sign(expires: string): string {
-  return createHmac("sha256", requireEnv("SESSION_SECRET"))
-    .update(`${expires}:${requireEnv("ADMIN_PASSWORD")}`)
-    .digest("hex");
-}
-
-export function isCorrectPassword(password: string): boolean {
-  return safeEqual(password, requireEnv("ADMIN_PASSWORD"));
-}
-
-export async function createSession(): Promise<void> {
-  const expires = String(Date.now() + SESSION_SECONDS * 1000);
-  (await cookies()).set(COOKIE_NAME, `${expires}.${sign(expires)}`, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    maxAge: SESSION_SECONDS,
-    path: "/",
-  });
-}
-
-export async function deleteSession(): Promise<void> {
-  (await cookies()).delete(COOKIE_NAME);
-}
-
-export async function isAdmin(): Promise<boolean> {
-  const token = (await cookies()).get(COOKIE_NAME)?.value;
-  if (!token) return false;
-  const [expires = "", signature = ""] = token.split(".");
-  return safeEqual(signature, sign(expires)) && Number(expires) > Date.now();
-}
-
-// 管理頁面使用：未登入時導向登入頁。
-export async function requireAdmin(): Promise<void> {
-  if (!(await isAdmin())) redirect("/admin/login");
+// 只有作者可以編輯文章，管理者對別人的文章只能刪除。
+export function isAuthor(viewer: Viewer | null, post: { author?: unknown }): boolean {
+  return viewer !== null && post.author != null && String(post.author) === viewer.id;
 }

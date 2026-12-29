@@ -1,4 +1,4 @@
-import { isAdmin } from "@/lib/auth";
+import { getViewer } from "@/lib/auth";
 import { connectDB } from "@/lib/mongodb";
 import ImageModel from "@/models/Image";
 
@@ -7,7 +7,7 @@ const fail = (error: string, status: number) => Response.json({ error }, { statu
 
 // 接收瀏覽器縮圖後的 JPEG
 export async function POST(request: Request) {
-  if (!(await isAdmin())) return fail("登入已過期，請在新分頁重新登入後再上傳。", 401);
+  if (!(await getViewer())) return fail("登入已過期，請在新分頁重新登入後再上傳。", 401);
   if (Number(request.headers.get("content-length")) > MAX_BYTES) return fail("圖片太大，請換一張。", 413);
   const data = Buffer.from(await request.arrayBuffer());
   if (data.length > MAX_BYTES) return fail("圖片太大，請換一張。", 413);

@@ -1,7 +1,7 @@
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 
-// 一般會員的登入狀態，與 lib/auth.ts 的文章管理登入互相獨立。
+// 會員的登入狀態。身份與權限請見 lib/auth.ts。
 const COOKIE_NAME = "tarot_space_session";
 const SESSION_SECONDS = 60 * 60 * 24 * 7;
 

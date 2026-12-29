@@ -93,7 +93,7 @@ export default function PostEditor({
         setMessage({ error: true, text: "無法讀取這張圖片，請改用 JPG、PNG 或 WebP。" });
         return;
       }
-      const response = await fetch("/admin/images", { method: "POST", headers: { "Content-Type": "image/jpeg" }, body });
+      const response = await fetch("/my-posts/images", { method: "POST", headers: { "Content-Type": "image/jpeg" }, body });
       const result: { src?: string; error?: string } = await response.json();
       if (!response.ok || !result.src) {
         setMessage({ error: true, text: result.error ?? "上傳失敗，請稍後再試。" });
@@ -127,7 +127,7 @@ export default function PostEditor({
           return;
         }
         setMessage({ error: false, text: "已存成草稿，網站上不會顯示。" });
-        if (originalSlug === null) router.replace(`/admin/edit/${result.slug}`);
+        if (originalSlug === null) router.replace(`/my-posts/edit/${result.slug}`);
       } catch {
         setMessage({ error: true, text: "連線失敗，請稍後再試。你的內容還留在畫面上。" });
       }
@@ -138,7 +138,7 @@ export default function PostEditor({
     <>
       <div className="admin-heading">
         <div>
-          <Link className="article-back" href="/admin">← 返回文章管理</Link>
+          <Link className="article-back" href="/my-posts">← 返回我的文章</Link>
           <h1>{originalSlug === null ? "新增文章" : "編輯文章"}</h1>
         </div>
         <span className={`admin-status admin-status-${status}`}>{status === "published" ? "已發布" : "草稿"}</span>

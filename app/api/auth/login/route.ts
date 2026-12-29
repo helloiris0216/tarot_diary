@@ -22,7 +22,7 @@ export async function POST(request: Request) {
     // 加入顯示名稱之前註冊的帳號沒有這個欄位
     const displayName = user.displayName ?? "";
     await createUserSession({ id: user.id, email, displayName });
-    return Response.json({ user: { email, displayName } });
+    return Response.json({ user: { email, displayName, role: user.role } });
   } catch (error) {
     console.error("登入失敗", error);
     return fail("登入失敗，請稍後再試。", 500);

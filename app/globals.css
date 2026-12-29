@@ -170,6 +170,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .admin-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border: 1px solid #b99164; border-radius: 8px; background: transparent; color: var(--foreground); font: inherit; font-size: 14px; cursor: pointer; }
 .admin-button:hover { background: #eae0d5; }.admin-button:disabled { opacity: .45; cursor: default; }
 .admin-button-primary { background: #e4c19a; }.admin-button-primary:hover { background: #f1d5b3; }
+.admin-button-danger { border-color: #a12d22; color: #a12d22; }.admin-button-danger:hover { background: #f3dcd6; }
 .admin-list { list-style: none; margin: 0; padding: 0; }
 .admin-list li { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-block: 22px; border-top: 1px solid var(--line); }
 .admin-list li > div:first-child { flex: 1 1 320px; }.admin-list h2 { font-size: 20px; margin: 10px 0 6px; }.admin-list p { margin: 0; font-size: 13px; color: var(--muted); }
@@ -190,11 +191,10 @@ body:has(.admin-layout) .lottery-trigger { display: none; }
 
 /* 會員登入 */
 .user-menu { display: inline-flex; align-items: center; gap: 10px; min-width: 2em; }
-.user-email { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .user-menu button { padding: 4px 0; border: 0; border-bottom: 1px solid #ba9270; background: none; color: inherit; font: inherit; cursor: pointer; }
 .auth-switch { margin-top: 22px; font-size: 14px; }.auth-switch a { margin-left: 6px; text-decoration: underline; }
 
 /* Tarot Space 字樣較長，中等寬度時縮小，讓導覽列放得下 */
 @media (max-width: 1400px) { .brand-caption { display: none; } }
-@media (max-width: 1050px) and (min-width: 801px) { .wordmark { font-size: 36px; } }
+@media (max-width: 1050px) and (min-width: 801px) { .site-header { flex-wrap: wrap; padding-block: 16px; gap: 12px; }.site-header nav { width: 100%; justify-content: space-between; } }
 @media (max-width: 360px) { .wordmark { font-size: 36px; } }

@@ -2,8 +2,7 @@
 
 import { randomInt } from "node:crypto";
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
-import { createSession, deleteSession, isAdmin, isCorrectPassword } from "@/lib/auth";
+import { getViewer } from "@/lib/auth";
 import { connectDB } from "@/lib/mongodb";
 import { postCategories } from "@/lib/post-categories";
 import { postImages } from "@/lib/post-images";
@@ -22,24 +21,6 @@ export type PostInput = {
 };
 
 export type SaveResult = { ok: true; slug: string } | { ok: false; error: string };
-
-export async function login(
-  _state: { error: string },
-  formData: FormData
-): Promise<{ error: string }> {
-  if (!isCorrectPassword(String(formData.get("password") ?? ""))) {
-    // 放慢錯誤嘗試的速度
-    await new Promise((resolve) => setTimeout(resolve, 800));
-    return { error: "密碼不正確，請再試一次。" };
-  }
-  await createSession();
-  redirect("/admin");
-}
-
-export async function logout(): Promise<void> {
-  await deleteSession();
-  redirect("/admin/login");
-}
 
 const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 
@@ -96,30 +77,53 @@ export async function savePost(
   originalSlug: string | null,
   raw: PostInput
 ): Promise<SaveResult> {
-  if (!(await isAdmin())) {
-    return { ok: false, error: "登入已過期。請先在新分頁重新登入，再回來儲存，內容才不會遺失。" };
-  }
   const input = parseInput(raw);
   if (typeof input === "string") return { ok: false, error: input };
 
   try {
+    const viewer = await getViewer();
+    if (!viewer) {
+      return { ok: false, error: "登入已過期。請先在新分頁重新登入，再回來儲存，內容才不會遺失。" };
+    }
     await connectDB();
     if (!(await imageExists(input.image))) return { ok: false, error: "請選擇或上傳封面圖片。" };
     const slug = originalSlug === null ? createSlug() : String(originalSlug);
     if (originalSlug === null) {
-      await PostModel.create({ ...input, slug });
+      await PostModel.create({ ...input, slug, author: viewer.id });
     } else {
-      const post = await PostModel.findOne({ slug });
-      if (!post) return { ok: false, error: "找不到這篇文章，可能已被刪除。" };
+      const post = await PostModel.findOne({ slug, author: viewer.id });
+      if (!post) return { ok: false, error: "找不到這篇文章，可能已被刪除，或你沒有編輯權限。" };
       post.set(input);
       await post.save();
     }
     revalidatePath("/blog");
     revalidatePath(`/blog/${slug}`);
+    revalidatePath("/my-posts");
     revalidatePath("/admin");
     return { ok: true, slug };
   } catch (error) {
     console.error("儲存文章失敗", error);
     return { ok: false, error: "儲存失敗，請稍後再試。你的內容還留在畫面上。" };
   }
+}
+
+// 會員可以刪除自己的文章，管理者可以刪除任何人的文章。
+// 成功時回傳空字串，失敗時回傳錯誤訊息。
+export async function deletePost(rawSlug: string): Promise<string> {
+  const slug = String(rawSlug);
+  try {
+    const viewer = await getViewer();
+    if (!viewer) return "登入已過期，請重新登入後再試。";
+    const filter = viewer.role === "admin" ? { slug } : { slug, author: viewer.id };
+    const { deletedCount } = await PostModel.deleteOne(filter);
+    if (deletedCount === 0) return "找不到這篇文章，可能已被刪除，或你沒有刪除權限。";
+  } catch (error) {
+    console.error("刪除文章失敗", error);
+    return "刪除失敗，請稍後再試。";
+  }
+  revalidatePath("/blog");
+  revalidatePath(`/blog/${slug}`);
+  revalidatePath("/my-posts");
+  revalidatePath("/admin");
+  return "";
 }

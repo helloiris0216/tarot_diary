@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { isAdmin } from "@/lib/auth";
+import { getViewer, isAuthor } from "@/lib/auth";
 import { getPublishedPost } from "@/lib/posts";
 
 // 每次請求都讀取資料庫，文章更新後立即生效
@@ -21,10 +21,11 @@ export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;
   const post = await getPublishedPost(slug);
   if (!post) notFound();
+  const canEdit = isAuthor(await getViewer(), post);
   return (
     <article className="article-shell">
       <Link className="article-back" href="/blog">← 返回文章列表</Link>
-      {(await isAdmin()) && <Link className="article-back article-edit" href={`/admin/edit/${post.slug}`}>編輯這篇文章</Link>}
+      {canEdit && <Link className="article-back article-edit" href={`/my-posts/edit/${post.slug}`}>編輯這篇文章</Link>}
       <header className="article-heading">
         <p className="eyebrow">TAROT SPACE / {post.category}</p>
         <h1>{post.title}</h1>

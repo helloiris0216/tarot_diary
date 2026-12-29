@@ -24,7 +24,7 @@ export default function Footer() {
           <a href="/images/sources.json" target="_blank" rel="noopener noreferrer">
             PHOTOGRAPHY / UNSPLASH ↗
           </a>
-          <Link href="/admin">文章管理</Link>
+          <Link href="/my-posts">我的文章</Link>
         </div>
       </div>
     </footer>

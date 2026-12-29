@@ -19,6 +19,8 @@ const postSchema = new Schema(
       trim: true,
       match: [/^[a-z0-9]+(-[a-z0-9]+)*$/, "slug 只能使用小寫英數字與連字號"],
     },
+    // 建立文章的會員，建立後不可變更。加入會員功能前的文章沒有作者，只有管理者可以刪除。
+    author: { type: Schema.Types.ObjectId, ref: "User", immutable: true, index: true },
     // 以下內容在草稿時可以留空，發布時才檢查（見下方 pre validate）
     title: { type: String, trim: true, default: "" },
     category: { type: String, trim: true, default: "" },

@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-export type ClientUser = { email: string; displayName: string };
+export type ClientUser = { email: string; displayName: string; role: "user" | "admin" };
 
 type UserContextValue = {
   // undefined 代表還在查詢，null 代表未登入
