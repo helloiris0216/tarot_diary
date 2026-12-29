@@ -25,7 +25,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid #ba8856; outline-off
 .wordmark-space { letter-spacing: -2px; white-space: nowrap; }
 .brand-dot { color: var(--gold); }.brand-caption { margin-left: 22px; font: 10px Arial, sans-serif; letter-spacing: 2px; }
 nav { display: flex; align-items: center; gap: 32px; font-size: 13px; }nav a { min-height: 44px; display: inline-flex; align-items: center; transition: color .2s; }nav a:hover { color: var(--gold); }
-.nav-cta { border-bottom: 1px solid #ba9270; }.nav-cta span { margin-left: 20px; }
+.site-header nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 8px; }.nav-cta span { margin-left: 20px; }
 .night-section { background: radial-gradient(ellipse at 85% 35%, #62423970, transparent 65%), var(--night); color: var(--cream); overflow: clip; }
 .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(35px, 5vw, 80px); padding-block: 75px 90px; align-items: center; }
 .hero-copy { min-width: 0; }.eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 1.8px; line-height: 1.8; margin: 0 0 27px; }.hero .eyebrow { color: var(--gold); }
@@ -192,7 +192,7 @@ body:has(.admin-layout) .lottery-trigger { display: none; }
 
 /* 會員登入 */
 .user-menu { display: inline-flex; align-items: center; gap: 10px; min-width: 2em; }
-.user-menu button { padding: 4px 0; border: 0; border-bottom: 1px solid #ba9270; background: none; color: inherit; font: inherit; cursor: pointer; }
+.user-menu button { padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; transition: color .2s; }.user-menu button:hover { color: var(--gold); }
 .auth-switch { margin-top: 22px; font-size: 14px; }.auth-switch a { margin-left: 6px; text-decoration: underline; }
 
 /* Tarot Space 字樣較長，中等寬度時縮小，讓導覽列放得下 */

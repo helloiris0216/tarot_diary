@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import NavLink from "./nav-link";
 import { useUser } from "./user-provider";
 
 export default function UserMenu() {
@@ -23,11 +23,11 @@ export default function UserMenu() {
   }
 
   if (user === undefined) return <span className="user-menu" aria-hidden="true" />;
-  if (user === null) return <Link className="user-menu" href="/login">登入</Link>;
+  if (user === null) return <NavLink className="user-menu" href="/login">登入</NavLink>;
   return (
     <span className="user-menu">
-      <Link href="/my-posts">我的文章</Link>
-      {user.role === "admin" && <Link href="/admin">後台</Link>}
+      <NavLink href="/my-posts">我的文章</NavLink>
+      {user.role === "admin" && <NavLink href="/admin">後台</NavLink>}
       <button type="button" onClick={logout}>{error ? "登出失敗，再試一次" : "登出"}</button>
     </span>
   );

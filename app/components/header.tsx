@@ -1,4 +1,5 @@
 import Link from "next/link";
+import NavLink from "./nav-link";
 import UserMenu from "./user-menu";
 
 export default function Header() {
@@ -11,8 +12,8 @@ export default function Header() {
         </Link>
         <nav aria-label="主要導覽">
           <Link href="/#approach">關於 Tarot Space</Link>
-          <Link href="/blog">塔羅文章</Link>
-          <Link href="/daily-card">每日一卡</Link>
+          <NavLink href="/blog">塔羅文章</NavLink>
+          <NavLink href="/daily-card">每日一卡</NavLink>
           <Link className="nav-cta" href="/#notes">
             今日提問 <span aria-hidden="true">↗</span>
           </Link>
