@@ -28,7 +28,7 @@ export default function PostList({
             <p>{post.category || "未分類"}・{adminId && `作者：${post.author?.displayName || "未指定"}・`}更新於 {dateFormat.format(post.updatedAt)}</p>
           </div>
           <div className="admin-actions">
-            {post.status === "published" && <Link className="admin-button" href={`/blog/${post.slug}`}>查看</Link>}
+            {post.status === "published" && <Link className="admin-button" href={`/blog/${post.slug}?from=${adminId ? "admin" : "my-posts"}`}>查看</Link>}
             <DeletePostButton slug={post.slug} title={post.title || "未命名文章"} />
             {(!adminId || String(post.author?._id) === adminId) && (
               <Link className="admin-button admin-button-primary" href={`/my-posts/edit/${post.slug}`} aria-label={`編輯：${post.title || "未命名文章"}`}>編輯</Link>

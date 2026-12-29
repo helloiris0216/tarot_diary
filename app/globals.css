@@ -185,6 +185,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .admin-save { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-block: 16px; background: var(--background); border-top: 1px solid var(--line); }.admin-save p { margin: 0; font-size: 14px; }
 .admin-error { color: #a12d22; margin: 0; font-size: 14px; }.admin-login { max-width: 380px; margin: 30px auto; }
 .article-edit { margin-left: 20px; }
+.article-shell .article-author { margin: 32px 0 8px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }.article-author strong { font-weight: 600; color: var(--foreground); }
 /* 抽獎按鈕會蓋住儲存列，管理頁面不顯示 */
 body:has(.admin-layout) .lottery-trigger { display: none; }
 @media (max-width: 600px) { .admin-cover { grid-template-columns: 1fr; } }

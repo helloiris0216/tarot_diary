@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Tarot Space｜塔羅牌日記",
-  description: "一本關於塔羅、直覺與生活的日記。從一張牌、一個問題開始，慢慢認識今天的自己。",
+  description: "一個分享塔羅、直覺與生活的書寫空間。從一張牌、一個問題開始，慢慢認識今天的自己。",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

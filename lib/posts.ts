@@ -1,6 +1,8 @@
 import { cache } from "react";
 import { connectDB } from "./mongodb";
 import PostModel, { type PostDoc } from "@/models/Post";
+// populate 作者時需要先註冊 User model
+import "@/models/User";
 
 export type PostSummary = Pick<
   PostDoc,
@@ -16,10 +18,17 @@ export async function getPublishedPosts(): Promise<PostSummary[]> {
     .lean<PostSummary[]>();
 }
 
+// 加入會員功能前的文章沒有作者，作者帳號被刪除時也會是 null。
+export type PublishedPost = Omit<PostDoc, "author"> & {
+  author?: { _id: unknown; displayName?: string } | null;
+};
+
 // 用 cache 包裝，讓 generateMetadata 與頁面在同一次請求中只查詢一次。
 export const getPublishedPost = cache(
-  async (slug: string): Promise<PostDoc | null> => {
+  async (slug: string): Promise<PublishedPost | null> => {
     await connectDB();
-    return PostModel.findOne({ slug, status: "published" }).lean<PostDoc>();
+    return PostModel.findOne({ slug, status: "published" })
+      .populate("author", "displayName")
+      .lean<PublishedPost>();
   }
 );

@@ -107,6 +107,9 @@ export default function PostEditor({
     }
   }
 
+  // 有未儲存的內容時，先確認才離開。
+  const confirmLeave = () => !dirty || window.confirm("確定要取消這次的更動嗎？尚未儲存的內容會遺失。");
+
   function save(nextStatus: Status) {
     setMessage(null);
     startTransition(async () => {
@@ -123,7 +126,7 @@ export default function PostEditor({
         setDirty(false);
         setStatus(nextStatus);
         if (nextStatus === "published") {
-          router.push(`/blog/${result.slug}`);
+          router.push(`/blog/${result.slug}?from=my-posts`);
           return;
         }
         setMessage({ error: false, text: "已存成草稿，網站上不會顯示。" });
@@ -138,7 +141,7 @@ export default function PostEditor({
     <>
       <div className="admin-heading">
         <div>
-          <Link className="article-back" href="/my-posts">← 返回我的文章</Link>
+          <Link className="article-back" href="/my-posts" onNavigate={(event) => { if (!confirmLeave()) event.preventDefault(); }}>← 返回我的文章</Link>
           <h1>{originalSlug === null ? "新增文章" : "編輯文章"}</h1>
         </div>
         <span className={`admin-status admin-status-${status}`}>{status === "published" ? "已發布" : "草稿"}</span>
@@ -178,7 +181,7 @@ export default function PostEditor({
                   {postImages.map((image) => <option key={image.src} value={image.src}>{image.label}</option>)}
                 </select>
               </label>
-              <label>圖片說明<input value={fields.imageAlt} onChange={(event) => setField("imageAlt", event.target.value)} /></label>
+              <label>圖片說明（選填）<input value={fields.imageAlt} onChange={(event) => setField("imageAlt", event.target.value)} /></label>
             </div>
           </div>
 
@@ -210,6 +213,7 @@ export default function PostEditor({
             {uploading ? "圖片上傳中…" : pending ? "儲存中…" : message?.text ?? (dirty ? "有尚未儲存的變更" : "")}
           </p>
           <div className="admin-actions">
+            <button type="button" className="admin-button" disabled={pending || uploading} onClick={() => { if (confirmLeave()) router.push("/my-posts"); }}>取消</button>
             {originalSlug !== null && status === "published" && <Link className="admin-button" href={`/blog/${originalSlug}`} target="_blank">查看</Link>}
             <button type="button" className="admin-button" disabled={pending || uploading} onClick={() => save("draft")}>{status === "published" ? "改回草稿" : "存成草稿"}</button>
             <button type="button" className="admin-button admin-button-primary" disabled={pending || uploading} onClick={() => save("published")}>{status === "published" ? "更新文章" : "發布"}</button>

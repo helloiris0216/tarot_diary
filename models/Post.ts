@@ -26,6 +26,7 @@ const postSchema = new Schema(
     category: { type: String, trim: true, default: "" },
     excerpt: { type: String, trim: true, default: "" },
     image: { type: String, trim: true, default: "" },
+    // 選填，發布時也可以留空
     imageAlt: { type: String, trim: true, default: "" },
     sections: [sectionSchema],
     // 文末的書寫練習
@@ -44,7 +45,7 @@ const postSchema = new Schema(
 // 發布的文章必須內容完整
 postSchema.pre("validate", function () {
   if (this.status !== "published") return;
-  for (const field of ["title", "category", "excerpt", "image", "imageAlt"] as const) {
+  for (const field of ["title", "category", "excerpt", "image"] as const) {
     if (!this[field]) this.invalidate(field, `發布前必須填寫 ${field}`);
   }
   if (

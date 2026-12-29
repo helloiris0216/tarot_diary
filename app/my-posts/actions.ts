@@ -47,7 +47,6 @@ function parseInput(raw: PostInput): PostInput | string {
   if (!input.title) return "請填寫標題。";
   if (!input.category) return "請選擇分類。";
   if (!input.excerpt) return "請填寫摘要。";
-  if (!input.imageAlt) return "請填寫圖片說明。";
   if (input.sections.length === 0) return "請填寫內文，至少需要一節。";
   for (const [index, section] of input.sections.entries()) {
     if (!section.title) return `請填寫第 ${index + 1} 節的小標。`;
