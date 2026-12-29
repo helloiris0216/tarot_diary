@@ -6,7 +6,7 @@ import { getPublishedPosts } from "@/lib/posts";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "塔羅文章｜Iris Space",
+  title: "塔羅文章｜Tarot Space",
   description: "關於每日一牌、溫柔提問與三張牌書寫練習的文章，陪你把塔羅帶進日常。",
 };
 

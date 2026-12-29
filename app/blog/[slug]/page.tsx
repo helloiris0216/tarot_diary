@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPublishedPost(slug);
   if (!post) notFound();
-  return { title: `${post.title}｜Iris Space`, description: post.excerpt };
+  return { title: `${post.title}｜Tarot Space`, description: post.excerpt };
 }
 
 export default async function ArticlePage({ params }: Props) {
@@ -26,7 +26,7 @@ export default async function ArticlePage({ params }: Props) {
       <Link className="article-back" href="/blog">← 返回文章列表</Link>
       {(await isAdmin()) && <Link className="article-back article-edit" href={`/admin/edit/${post.slug}`}>編輯這篇文章</Link>}
       <header className="article-heading">
-        <p className="eyebrow">IRIS SPACE / {post.category}</p>
+        <p className="eyebrow">TAROT SPACE / {post.category}</p>
         <h1>{post.title}</h1>
         <p>{post.excerpt}</p>
       </header>

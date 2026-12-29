@@ -2,7 +2,7 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-const COOKIE_NAME = "iris_admin";
+const COOKIE_NAME = "tarot_space_admin";
 const SESSION_SECONDS = 60 * 60 * 24 * 7;
 
 function requireEnv(name: string): string {
